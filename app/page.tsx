@@ -1,7 +1,9 @@
+import { Button } from "@/component/ui/button";
+
 export default function MainPage() {
   return (
     <div>
-      <h1>Hello world</h1>
+      <Button>CLICK HERE</Button>
     </div>
   );
 }

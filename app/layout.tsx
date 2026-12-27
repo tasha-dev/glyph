@@ -1,13 +1,8 @@
 import { ChildrenOnlyProps } from "@/type/component";
 import type { Metadata, Viewport } from "next";
-// import { cn } from "@/lib/util";
-// import { TooltipProvider } from "@/component/ui/tooltip";
-// import { Toaster } from "@/component/ui/sonner";
+import { TooltipProvider } from "@/component/ui/tooltip";
+import { Toaster } from "@/component/ui/sonner";
 import "@/app/globals.css";
-import { Inter } from "next/font/google";
-import { cn } from "@/lib/utils";
-
-const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
 const APP_NAME = "Glyph";
 const APP_DESCRIPTION =
@@ -107,11 +102,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: ChildrenOnlyProps) {
   return (
-    <html suppressHydrationWarning className={cn("font-sans", inter.variable)}>
+    <html suppressHydrationWarning>
       <body className="h-dvh w-dvw overflow-hidden">
-        {children}
-        {/*<Toaster position="bottom-center" />*/}
-        {/*<TooltipProvider>{children}</TooltipProvider>*/}
+        <Toaster position="bottom-center" />
+        <TooltipProvider>{children}</TooltipProvider>
       </body>
     </html>
   );
