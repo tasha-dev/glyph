@@ -33,8 +33,8 @@ A WYSIWYG Markdown editor with Vim motions, running in the browser. Open a Markd
 | --------------------------- | ------------------------------------------------------ |
 | `Ctrl` + `O`                | Open a file                                            |
 | `Ctrl` + `S`                | Save                                                   |
-| `Ctrl` + `B`                | New document (discards unsaved changes without asking) |
-| `Ctrl` + `V`                | Toggle theme                                           |
+| `Alt` + `N`                 | New document (discards unsaved changes without asking) |
+| `Alt` + `T`                 | Toggle theme                                           |
 | `Ctrl` / `Cmd` + `F`        | Find in page                                           |
 | `Enter` / `Shift` + `Enter` | Next / previous match (in the find bar)                |
 | `Esc`                       | Close the find bar                                     |
