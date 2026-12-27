@@ -21,7 +21,7 @@ import { insertImageFile } from "@/lib/editor/editor";
 import { EditorProps } from "@/type/component";
 import { Vim } from "@/lib/editor/vimExtension";
 import { Mathematics } from "@tiptap/extension-mathematics";
-// import useEditorStore from "@/store/editor";
+import useEditorStore from "@/store/editor";
 // import { saveFile, saveFileAs } from "@/lib/fileSystem";
 import { toast } from "sonner";
 import "katex/dist/katex.min.css";
@@ -34,7 +34,7 @@ export default function Editor({
   onChange,
   ref,
 }: EditorProps) {
-  // const { setMode, markdown, setMarkdown } = useEditorStore();
+  const { setMode } = useEditorStore();
   const lastEmitted = useRef(initialMarkdown);
   const onChangeRef = useRef(onChange);
 
@@ -56,7 +56,7 @@ export default function Editor({
     textDirection: "auto",
     extensions: [
       Vim.configure({
-        // onModeChange: setMode,
+        onModeChange: setMode,
         onSave: handleSave,
         onYank: (text) => navigator.clipboard.writeText(text),
       }),

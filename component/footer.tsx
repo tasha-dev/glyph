@@ -13,13 +13,13 @@ import { useModeAnimation } from "react-theme-switch-animation";
 import { Kbd } from "@/component/ui/kbd";
 import { useKeyboard } from "@/hook/useKeyboard";
 import { toast } from "sonner";
-// import { openFile } from "@/lib/fileSystem";
-// import useEditorStore from "@/store/editor";
-// import { saveFile, saveFileAs } from "@/lib/fileSystem";
-// import { getFileName, stripMarkdown } from "@/lib/utils";
+import useEditorStore from "@/store/editor";
+import { stripMarkdown, getFileName } from "@/lib/utils";
+// import { openFile, saveFile, saveFileAs } from "@/lib/fileSystem";
 
 export default function Footer({ className, disabled = false }: FooterProps) {
   const { ref, toggleSwitchTheme } = useModeAnimation();
+  const { mode, markdown, resetMarkdown } = useEditorStore();
 
   function handleOpen() {
     if (!disabled) {
@@ -54,17 +54,17 @@ export default function Footer({ className, disabled = false }: FooterProps) {
 
   useKeyboard({
     handler: toggleSwitchTheme,
-    name: "t",
+    name: "v",
     onCtrl: true,
   });
 
-  // useKeyboard({
-  //   handler: resetMarkdown,
-  //   name: "n",
-  //   onCtrl: true,
-  // });
+  useKeyboard({
+    handler: resetMarkdown,
+    name: "b",
+    onCtrl: true,
+  });
 
-  // const totalWords = stripMarkdown(markdown.markdownContent).length;
+  const totalWords = stripMarkdown(markdown.markdownContent).length;
 
   return (
     <footer
@@ -83,7 +83,7 @@ export default function Footer({ className, disabled = false }: FooterProps) {
             }
           />
           <TooltipContent>
-            New <Kbd>Ctrl</Kbd> + <Kbd>N</Kbd>
+            New <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd>
           </TooltipContent>
         </Tooltip>
         <Tooltip>
@@ -134,20 +134,22 @@ export default function Footer({ className, disabled = false }: FooterProps) {
             }
           />
           <TooltipContent>
-            Toggle Theme <Kbd>Ctrl</Kbd> + <Kbd>T</Kbd>
+            Toggle Theme <Kbd>Ctrl</Kbd> + <Kbd>V</Kbd>
           </TooltipContent>
         </Tooltip>
       </div>
       {!disabled && (
         <div className="flex gap-3 flex-wrap">
           <span className="text-xs text-primary shrink-0 select-none">
-            -- X --
+            -- {mode.toUpperCase()} --
           </span>
+          {markdown.name !== "" && (
+            <span className="text-xs text-muted-foreground shrink-0 select-none">
+              {markdown.name}
+            </span>
+          )}
           <span className="text-xs text-muted-foreground shrink-0 select-none">
-            x.com
-          </span>
-          <span className="text-xs text-muted-foreground shrink-0 select-none">
-            125 Words
+            {totalWords} Words
           </span>
         </div>
       )}
