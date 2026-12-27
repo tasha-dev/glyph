@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { TooltipProvider } from "@/component/ui/tooltip";
 import { Toaster } from "@/component/ui/sonner";
 import "@/app/globals.css";
+import DesktopGuardLayout from "@/component/layout/desktopGuardLayout";
 
 const APP_NAME = "Glyph";
 const APP_DESCRIPTION =
@@ -104,8 +105,10 @@ export default function RootLayout({ children }: ChildrenOnlyProps) {
   return (
     <html suppressHydrationWarning>
       <body className="h-dvh w-dvw overflow-hidden">
-        <Toaster position="bottom-center" />
-        <TooltipProvider>{children}</TooltipProvider>
+        <DesktopGuardLayout>
+          <Toaster position="bottom-center" />
+          <TooltipProvider>{children}</TooltipProvider>
+        </DesktopGuardLayout>
       </body>
     </html>
   );

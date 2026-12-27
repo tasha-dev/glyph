@@ -1,6 +1,6 @@
 "use client";
 
-import Layout from "@/component/layout";
+import MainLayout from "@/component/layout/mainLayout";
 import { Button } from "@/component/ui/button";
 import {
   Empty,
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function ErrorPage({ error, reset }: ErrorPageProps) {
   return (
-    <Layout disabled>
+    <MainLayout disabled>
       <Empty className={"p-0 m-0"}>
         <EmptyHeader>
           <EmptyMedia variant={"icon"}>
@@ -49,6 +49,6 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
           </div>
         </EmptyContent>
       </Empty>
-    </Layout>
+    </MainLayout>
   );
 }

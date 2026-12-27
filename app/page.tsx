@@ -1,6 +1,6 @@
 "use client";
 
-import Layout from "@/component/layout";
+import MainLayout from "@/component/layout/mainLayout";
 import Editor from "@/component/editor";
 import useEditorStore from "@/store/editor";
 import { useRef } from "react";
@@ -11,13 +11,13 @@ export default function MainPage() {
   const contentRef = useRef<HTMLDivElement>(null);
 
   return (
-    <Layout>
+    <MainLayout>
       <FindInPage containerRef={contentRef} />
       <Editor
         onChange={setContent}
         initialMarkdown={markdown.markdownContent}
         ref={contentRef}
       />
-    </Layout>
+    </MainLayout>
   );
 }

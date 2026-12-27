@@ -8,7 +8,7 @@ export interface ClassOnlyProps {
   className?: string;
 }
 
-export interface LayoutProps {
+export interface MainLayoutProps {
   disabled?: boolean;
   className?: string;
   children: ReactNode;

@@ -1,13 +1,13 @@
-import { LayoutProps } from "@/type/component";
+import { MainLayoutProps } from "@/type/component";
 import { ScrollArea } from "@/component/ui/scroll-area";
 import Footer from "@/component/footer";
 import { cn } from "cn";
 
-export default function Layout({
+export default function MainLayout({
   children,
   className,
   disabled = false,
-}: LayoutProps) {
+}: MainLayoutProps) {
   return (
     <section
       className={cn(
