@@ -18,6 +18,10 @@ A WYSIWYG Markdown editor with Vim motions, running in the browser. Open a Markd
 - **Light and dark themes**
 - **Automatic text direction**, with the Vazirmatn font for Persian text
 
+## Screen shots
+
+![ScreenShot Number 1](public/screenShot.png)
+
 ## Requirements
 
 - A desktop browser with the [File System Access API](https://developer.mozilla.org/en-US/docs/Web/API/File_System_API), such as Chrome or Edge. Opening and saving files does not work in Firefox or Safari.
