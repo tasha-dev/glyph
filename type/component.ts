@@ -27,3 +27,10 @@ export interface FooterProps {
   className?: string;
   disabled?: boolean;
 }
+
+export interface FindInPageProps {
+  containerRef?: React.RefObject<HTMLElement | null>;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  className?: string;
+}
