@@ -1,9 +1,5 @@
-import { Button } from "@/component/ui/button";
+import Layout from "@/component/layout";
 
 export default function MainPage() {
-  return (
-    <div>
-      <Button>CLICK HERE</Button>
-    </div>
-  );
+  return <Layout>HI</Layout>;
 }
