@@ -1,6 +1,6 @@
 "use client";
 
-import { ClassOnlyProps } from "@/type/component";
+import { FooterProps } from "@/type/component";
 import { cn } from "cn";
 import {
   Tooltip,
@@ -18,22 +18,26 @@ import { toast } from "sonner";
 // import { saveFile, saveFileAs } from "@/lib/fileSystem";
 // import { getFileName, stripMarkdown } from "@/lib/utils";
 
-export default function Footer({ className }: ClassOnlyProps) {
+export default function Footer({ className, disabled = false }: FooterProps) {
   const { ref, toggleSwitchTheme } = useModeAnimation();
 
   function handleOpen() {
-    toast.error("Ahh. An Issue here", {
-      description: "There was an error while trying to open the file.",
-    });
+    if (!disabled) {
+      toast.error("Ahh. An Issue here", {
+        description: "There was an error while trying to open the file.",
+      });
+    }
   }
 
   function handleSave() {
-    // toast.success("YAY. Successfull", {
-    //         description: "The file is updated successfully. It's saved now.",
-    //       });
-    toast.error("Ahh. An Issue here", {
-      description: "There was an error while trying to save the file.",
-    });
+    if (!disabled) {
+      // toast.success("YAY. Successfull", {
+      //         description: "The file is updated successfully. It's saved now.",
+      //       });
+      toast.error("Ahh. An Issue here", {
+        description: "There was an error while trying to save the file.",
+      });
+    }
   }
 
   useKeyboard({
@@ -73,7 +77,7 @@ export default function Footer({ className }: ClassOnlyProps) {
         <Tooltip>
           <TooltipTrigger
             render={
-              <Button size={"icon-sm"} variant={"ghost"}>
+              <Button size={"icon-sm"} variant={"ghost"} disabled={disabled}>
                 <PlusSquare />
               </Button>
             }
@@ -85,7 +89,12 @@ export default function Footer({ className }: ClassOnlyProps) {
         <Tooltip>
           <TooltipTrigger
             render={
-              <Button size={"icon-sm"} variant={"ghost"} onClick={handleSave}>
+              <Button
+                size={"icon-sm"}
+                variant={"ghost"}
+                onClick={handleSave}
+                disabled={disabled}
+              >
                 <Save />
               </Button>
             }
@@ -97,7 +106,12 @@ export default function Footer({ className }: ClassOnlyProps) {
         <Tooltip>
           <TooltipTrigger
             render={
-              <Button size={"icon-sm"} variant={"ghost"} onClick={handleOpen}>
+              <Button
+                size={"icon-sm"}
+                variant={"ghost"}
+                onClick={handleOpen}
+                disabled={disabled}
+              >
                 <Folder />
               </Button>
             }
@@ -124,17 +138,19 @@ export default function Footer({ className }: ClassOnlyProps) {
           </TooltipContent>
         </Tooltip>
       </div>
-      <div className="flex gap-3 flex-wrap">
-        <span className="text-xs text-primary shrink-0 select-none">
-          -- X --
-        </span>
-        <span className="text-xs text-muted-foreground shrink-0 select-none">
-          x.com
-        </span>
-        <span className="text-xs text-muted-foreground shrink-0 select-none">
-          125 Words
-        </span>
-      </div>
+      {!disabled && (
+        <div className="flex gap-3 flex-wrap">
+          <span className="text-xs text-primary shrink-0 select-none">
+            -- X --
+          </span>
+          <span className="text-xs text-muted-foreground shrink-0 select-none">
+            x.com
+          </span>
+          <span className="text-xs text-muted-foreground shrink-0 select-none">
+            125 Words
+          </span>
+        </div>
+      )}
     </footer>
   );
 }

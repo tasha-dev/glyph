@@ -8,7 +8,11 @@ export interface ClassOnlyProps {
   className?: string;
 }
 
-export type LayoutProps = ChildrenOnlyProps & ClassOnlyProps;
+export interface LayoutProps {
+  disabled?: boolean;
+  className?: string;
+  children: ReactNode;
+}
 
 export interface EditorProps {
   className?: string;
@@ -17,4 +21,9 @@ export interface EditorProps {
   ref?: React.RefObject<HTMLDivElement | null>;
   disabled?: boolean;
   dir?: "rtl" | "ltr";
+}
+
+export interface FooterProps {
+  className?: string;
+  disabled?: boolean;
 }

@@ -3,7 +3,11 @@ import { ScrollArea } from "@/component/ui/scroll-area";
 import Footer from "@/component/footer";
 import { cn } from "cn";
 
-export default function Layout({ children, className }: LayoutProps) {
+export default function Layout({
+  children,
+  className,
+  disabled = false,
+}: LayoutProps) {
   return (
     <section
       className={cn(
@@ -18,7 +22,7 @@ export default function Layout({ children, className }: LayoutProps) {
           {children}
         </main>
       </ScrollArea>
-      <Footer />
+      <Footer disabled={disabled} />
     </section>
   );
 }
