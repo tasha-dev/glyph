@@ -1,26 +1,157 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "../style/jetbrainsMono.css";
+@import "../style/vazirmatn.css";
+@import "../style/editor.css";
+@plugin "@tailwindcss/typography";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-background: var(--background);
+  --font-mono: "JetBrains Mono";
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Red Monarch palette for shadcn / Tailwind v4.
+   Replace the existing :root and .dark blocks in your stylesheet with these. */
+
+:root {
+  /* Light variant derived from the Red Monarch palette */
+  --background: #fff7fa;
+  --foreground: #191414;
+  --card: #ffffff;
+  --card-foreground: #191414;
+  --popover: #ffffff;
+  --popover-foreground: #191414;
+  --primary: #d93665;
+  --primary-foreground: #ffeaf2;
+  --secondary: #ffe3ec;
+  --secondary-foreground: #3a1f29;
+  --muted: #fbeaf0;
+  --muted-foreground: #6f555f;
+  --accent: #ffd1df;
+  --accent-foreground: #3a1f29;
+  --destructive: #c4163f;
+  --border: #f3d3de;
+  --input: #f3d3de;
+  --ring: #ff5f91;
+  --chart-1: #ffb3ca;
+  --chart-2: #ff7aa3;
+  --chart-3: #ff5f91;
+  --chart-4: #f1396d;
+  --chart-5: #d93665;
+  --radius: 0.625rem;
+  --sidebar: #fff0f5;
+  --sidebar-foreground: #191414;
+  --sidebar-primary: #d93665;
+  --sidebar-primary-foreground: #ffeaf2;
+  --sidebar-accent: #ffd1df;
+  --sidebar-accent-foreground: #3a1f29;
+  --sidebar-border: #f3d3de;
+  --sidebar-ring: #ff5f91;
+}
+
+.dark {
+  /* Direct mapping from pink-blood.lua / Red Monarch */
+  --background: #191414; /* base00 */
+  --foreground: #ffeaf2; /* base05 / white */
+  --card: #21181d; /* black2 */
+  --card-foreground: #ffeaf2;
+  --popover: #21181d;
+  --popover-foreground: #ffeaf2;
+  --primary: #ff5f91; /* pink */
+  --primary-foreground: #191414;
+  --secondary: #2a2025; /* one_bg */
+  --secondary-foreground: #ffeaf2;
+  --muted: #2a2025;
+  --muted-foreground: #b89aa7; /* grey_fg2 */
+  --accent: #3a1f29; /* one_bg2 / line */
+  --accent-foreground: #ffd1df; /* sun */
+  --destructive: #ff4d80; /* red */
+  --border: #3a1f29;
+  --input: #3a1f29;
+  --ring: #ff5f91;
+  --chart-1: #ffd1df;
+  --chart-2: #ff7aa3;
+  --chart-3: #ff5f91;
+  --chart-4: #f1396d;
+  --chart-5: #d93665;
+  --sidebar: #151012;
+  --sidebar-foreground: #ffeaf2;
+  --sidebar-primary: #ff5f91;
+  --sidebar-primary-foreground: #191414;
+  --sidebar-accent: #3a1f29;
+  --sidebar-accent-foreground: #ffeaf2;
+  --sidebar-border: #3a1f29;
+  --sidebar-ring: #ff5f91;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  html {
+    font-family: var(--font-mono), "Vazirmatn", sans-serif;
+  }
+
+  .vim-cursor {
+    background: var(--foreground);
+    color: var(--background);
+  }
+
+  .vim-cursor-eol {
+    display: inline-block;
+    width: 0.6ch;
+  }
+
+  .cn-toast [data-description] {
+    @apply text-muted-foreground!;
+  }
 }

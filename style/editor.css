@@ -1,0 +1,169 @@
+.tiptap {
+  @apply outline-none p-4 prose prose-neutral;
+  @apply mx-auto w-full max-w-2xl dark:prose-invert relative selection:bg-foreground selection:text-background;
+}
+
+.tiptap :not(pre) > code {
+  @apply rounded-md border border-border bg-muted px-1.5 py-0.5;
+  @apply font-mono text-[0.85em] font-medium;
+}
+
+.tiptap :not(pre) > code::before,
+.tiptap :not(pre) > code::after {
+  content: none;
+}
+
+.tiptap pre {
+  @apply my-6 overflow-x-auto rounded-xl border border-border;
+  @apply p-5 font-mono text-sm leading-7;
+  @apply scrollbar-thin;
+
+  background: #191414 !important;
+  tab-size: 2;
+}
+
+.tiptap pre code {
+  @apply block w-max min-w-full p-0;
+  @apply bg-transparent font-mono text-sm leading-7;
+
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.tiptap pre .shiki {
+  background: transparent !important;
+}
+
+.tiptap a {
+  @apply underline-offset-8 text-primary opacity-75 hover:opacity-100 transition-all duration-500 cursor-pointer;
+}
+
+.tiptap blockquote {
+  @apply rounded-r-lg! border-l-[3px] border-primary;
+  @apply bg-muted/50 px-5 py-3;
+  @apply not-italic;
+}
+
+.tiptap ul,
+.tiptap ol {
+  @apply my-5;
+}
+
+.tiptap li {
+  @apply my-1;
+}
+
+.tiptap li > p {
+  @apply my-1;
+}
+
+.tiptap li::marker {
+  color: var(--muted-foreground);
+}
+
+.tiptap ul[data-type="taskList"] {
+  @apply my-5 list-none pl-0;
+}
+
+.tiptap ul[data-type="taskList"] > li {
+  @apply flex items-start gap-2;
+}
+
+.tiptap ul[data-type="taskList"] > li > label {
+  @apply mt-1 flex items-center;
+}
+
+.tiptap ul[data-type="taskList"] > li > label input {
+  @apply size-4 cursor-pointer accent-primary;
+}
+
+.tiptap ul[data-type="taskList"] > li > div {
+  @apply min-w-0 flex-1;
+}
+
+.tiptap ul[data-type="taskList"] > li > div > p {
+  @apply my-0;
+}
+
+.tiptap ul[data-type="taskList"] > li[data-checked="true"] > div {
+  @apply text-muted-foreground line-through;
+}
+
+.tiptap table {
+  @apply my-6 w-full border-collapse text-sm rounded-xl! overflow-hidden;
+}
+
+.tiptap th,
+.tiptap td {
+  @apply border border-border px-4 py-3 text-left align-top;
+}
+
+.tiptap th {
+  @apply bg-muted font-semibold text-foreground;
+}
+
+.tiptap td {
+  @apply text-foreground;
+}
+
+.tiptap tr:nth-child(even) td {
+  @apply bg-muted/30;
+}
+
+.tiptap td p,
+.tiptap th p {
+  @apply my-0;
+}
+
+.tiptap .selectedCell {
+  @apply bg-accent;
+}
+
+.tiptap img {
+  @apply w-full h-auto;
+  @apply rounded-xl border border-primary object-contain outline-none ring-0;
+}
+
+.tiptap img.ProseMirror-selectednode {
+  @apply outline-2 outline-primary outline-offset-2;
+}
+
+.tiptap hr {
+  @apply my-8 border-0 border-t border-border;
+}
+
+.tiptap ::selection {
+  @apply bg-primary text-primary-foreground;
+}
+
+.tiptap-mathematics-render {
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color 150ms ease;
+}
+
+.tiptap-mathematics-render[data-type="inline-math"] {
+  display: inline-block;
+  padding: 0 3px;
+  vertical-align: middle;
+}
+
+.tiptap-mathematics-render[data-type="block-math"] {
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  padding: 1.5rem 1rem;
+  margin: 1.5rem 0;
+  border-radius: 8px;
+  background: var(--muted);
+}
+
+.tiptap-mathematics-render--editable {
+  outline: 1px solid var(--ring);
+  background: var(--accent);
+}
+
+.tiptap .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
