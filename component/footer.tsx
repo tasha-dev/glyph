@@ -67,29 +67,10 @@ export default function Footer({ className, disabled = false }: FooterProps) {
     }
   }
 
-  useKeyboard({
-    name: "o",
-    handler: handleOpen,
-    onCtrl: true,
-  });
-
-  useKeyboard({
-    name: "s",
-    handler: handleSave,
-    onCtrl: true,
-  });
-
-  useKeyboard({
-    handler: toggleSwitchTheme,
-    name: "v",
-    onCtrl: true,
-  });
-
-  useKeyboard({
-    handler: resetMarkdown,
-    name: "b",
-    onCtrl: true,
-  });
+  useKeyboard({ name: "o", handler: handleOpen, onCtrl: true });
+  useKeyboard({ name: "s", handler: handleSave, onCtrl: true });
+  useKeyboard({ name: "t", handler: toggleSwitchTheme, onAlt: true });
+  useKeyboard({ name: "n", handler: resetMarkdown, onAlt: true });
 
   const totalWords = stripMarkdown(markdown.markdownContent).length;
 
@@ -115,7 +96,7 @@ export default function Footer({ className, disabled = false }: FooterProps) {
             }
           />
           <TooltipContent>
-            New <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd>
+            New <Kbd>Alt</Kbd> + <Kbd>N</Kbd>
           </TooltipContent>
         </Tooltip>
         <Tooltip>
@@ -166,7 +147,7 @@ export default function Footer({ className, disabled = false }: FooterProps) {
             }
           />
           <TooltipContent>
-            Toggle Theme <Kbd>Ctrl</Kbd> + <Kbd>V</Kbd>
+            Toggle Theme <Kbd>Alt</Kbd> + <Kbd>T</Kbd>
           </TooltipContent>
         </Tooltip>
       </div>
