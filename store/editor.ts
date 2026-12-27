@@ -1,10 +1,11 @@
-import { UseEditorStoreType } from "../type/store";
+import { MarkdownType, UseEditorStoreType } from "../type/store";
 import { create } from "zustand";
 
-const initalMarkdown = {
+const initalMarkdown: MarkdownType = {
   filePath: undefined,
   markdownContent: "",
   name: "",
+  fileHandle: null,
 };
 
 const useEditorStore = create<UseEditorStoreType>((set) => ({

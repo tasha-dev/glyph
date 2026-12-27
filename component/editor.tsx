@@ -22,9 +22,9 @@ import { EditorProps } from "@/type/component";
 import { Vim } from "@/lib/editor/vimExtension";
 import { Mathematics } from "@tiptap/extension-mathematics";
 import useEditorStore from "@/store/editor";
-// import { saveFile, saveFileAs } from "@/lib/fileSystem";
 import { toast } from "sonner";
 import "katex/dist/katex.min.css";
+import { saveFileAs, saveFile } from "@/lib/fileSystem";
 
 export default function Editor({
   className,
@@ -34,7 +34,7 @@ export default function Editor({
   onChange,
   ref,
 }: EditorProps) {
-  const { setMode } = useEditorStore();
+  const { setMode, markdown, setMarkdown } = useEditorStore();
   const lastEmitted = useRef(initialMarkdown);
   const onChangeRef = useRef(onChange);
 
@@ -43,13 +43,30 @@ export default function Editor({
   }, [onChange]);
 
   async function handleSave() {
-    // toast.success("YAY. Successfull", {
-    //         description: "The file is updated successfully. It's saved now.",
-    //       });
+    try {
+      if (markdown.fileHandle) {
+        await saveFile(markdown.fileHandle, markdown.markdownContent);
+      } else {
+        const handle = await saveFileAs(markdown.markdownContent);
 
-    toast.error("Ahh. An Issue here", {
-      description: "There was an error while trying to save the file.",
-    });
+        if (!handle) return;
+
+        setMarkdown({
+          ...markdown,
+          filePath: handle.name,
+          name: handle.name,
+          fileHandle: handle,
+        });
+      }
+
+      toast.success("YAY. Successful", {
+        description: "The file is updated successfully. It's saved now.",
+      });
+    } catch {
+      toast.error("Ahh. An Issue here", {
+        description: "There was an error while trying to save the file.",
+      });
+    }
   }
 
   const editor = useEditor({

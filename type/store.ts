@@ -1,9 +1,10 @@
 import { mode as vimMode } from "./util";
 
 export interface MarkdownType {
-  name: string;
-  filePath?: string;
   markdownContent: string;
+  filePath: string | undefined;
+  name: string;
+  fileHandle: FileSystemFileHandle | null;
 }
 
 export interface UseEditorStoreType {

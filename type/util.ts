@@ -28,3 +28,10 @@ export type Line = {
   last: boolean;
   code: boolean;
 };
+
+export interface OpenedFile {
+  path: string;
+  name: string;
+  content: string;
+  handle?: FileSystemFileHandle;
+}

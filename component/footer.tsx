@@ -2,11 +2,6 @@
 
 import { FooterProps } from "@/type/component";
 import { cn } from "cn";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/component/ui/tooltip";
 import { Button } from "@/component/ui/button";
 import { Folder, PlusSquare, Save, SunMoon } from "lucide-react";
 import { useModeAnimation } from "react-theme-switch-animation";
@@ -14,26 +9,58 @@ import { Kbd } from "@/component/ui/kbd";
 import { useKeyboard } from "@/hook/useKeyboard";
 import { toast } from "sonner";
 import useEditorStore from "@/store/editor";
-import { stripMarkdown, getFileName } from "@/lib/utils";
-// import { openFile, saveFile, saveFileAs } from "@/lib/fileSystem";
+import { stripMarkdown } from "@/lib/utils";
+import { openFile, saveFile, saveFileAs } from "@/lib/fileSystem";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/component/ui/tooltip";
 
 export default function Footer({ className, disabled = false }: FooterProps) {
   const { ref, toggleSwitchTheme } = useModeAnimation();
-  const { mode, markdown, resetMarkdown } = useEditorStore();
+  const { setMarkdown, mode, markdown, resetMarkdown } = useEditorStore();
 
-  function handleOpen() {
-    if (!disabled) {
+  async function handleOpen() {
+    try {
+      const file = await openFile();
+
+      if (!file) return;
+
+      setMarkdown({
+        markdownContent: file.content,
+        filePath: file.path,
+        name: file.name,
+        fileHandle: file.handle ?? null,
+      });
+    } catch {
       toast.error("Ahh. An Issue here", {
         description: "There was an error while trying to open the file.",
       });
     }
   }
 
-  function handleSave() {
-    if (!disabled) {
-      // toast.success("YAY. Successfull", {
-      //         description: "The file is updated successfully. It's saved now.",
-      //       });
+  async function handleSave() {
+    try {
+      if (markdown.fileHandle) {
+        await saveFile(markdown.fileHandle, markdown.markdownContent);
+      } else {
+        const handle = await saveFileAs(markdown.markdownContent);
+
+        if (!handle) return;
+
+        setMarkdown({
+          ...markdown,
+          filePath: handle.name,
+          name: handle.name,
+          fileHandle: handle,
+        });
+      }
+
+      toast.success("YAY. Successful", {
+        description: "The file is updated successfully. It's saved now.",
+      });
+    } catch {
       toast.error("Ahh. An Issue here", {
         description: "There was an error while trying to save the file.",
       });
@@ -77,7 +104,12 @@ export default function Footer({ className, disabled = false }: FooterProps) {
         <Tooltip>
           <TooltipTrigger
             render={
-              <Button size={"icon-sm"} variant={"ghost"} disabled={disabled}>
+              <Button
+                size={"icon-sm"}
+                variant={"ghost"}
+                disabled={disabled}
+                onClick={resetMarkdown}
+              >
                 <PlusSquare />
               </Button>
             }
